@@ -18,6 +18,7 @@ win.setStyleSheet('background-color:rgb(243, 244, 255);')
 win.resize(1000,1000)
 win.setWindowTitle('крестики-нолики')
 
+l_up_l = ''
 a = 0
 go = '0'
 
@@ -32,6 +33,9 @@ a_btn3_l2 = ''
 a_btn1_l3 = ''
 a_btn2_l3 = ''
 a_btn3_l3 = ''
+
+l_up = QLabel(l_up_l)
+l_up.hide()
 
 l1 = QHBoxLayout()
 btn1_l1 = QPushButton(a_btn1_l1)
@@ -57,21 +61,96 @@ l3.addWidget(btn1_l3)
 l3.addWidget(btn2_l3)
 l3.addWidget(btn3_l3)
 
+btns = [btn1_l1,btn2_l1,btn3_l1,btn1_l2,btn2_l2,btn3_l2,btn1_l3,btn2_l3,btn3_l3]
+
 main_l = QVBoxLayout()
+main_l.addWidget(l_up)
 main_l.addLayout(l1)
 main_l.addLayout(l2)
 main_l.addLayout(l3)
 
 win.setLayout(main_l)
 
-def win():#.text()
-    #x!
-    if btn1_l1.text() == 'x' and btn2_l1.text() == 'x' and btn3_l1.text() == 'x':
+def who_wins():
+    print('в go ' + str(go))
+    if go == '0':
+        l_up.show()
+        l_up.setText('x win!')
+    elif go == 'x':
+        l_up.show()
+        l_up.setText('0 win!')
+    elif go == 'нечья':
+        l_up.show()
+        l_up.setText("нечья")
+    else:
+        print('')
+
+def stop_btns():
+    global btns
+    for btn in btns:
+        btn.setEnabled(False)
+    who_wins()
+
+def check_win():#.text()
+    global go
+    #x! - горизонталь.
+    if btn1_l1.text() == btn2_l1.text() == btn3_l1.text() == 'x':
         print('win x')
-    elif btn1_l2.text() == 'x' and btn2_l2.text() == 'x' and btn3_l2.text() == 'x':
+        stop_btns()
+    elif btn1_l2.text() == btn2_l2.text() == btn3_l2.text() == 'x':
         print('win x')
-    elif btn1_l3.text() == 'x' and btn2_l3.text() == 'x' and btn3_l3.text() == 'x':
+        stop_btns()
+    elif btn1_l3.text() == btn2_l3.text() == btn3_l3.text() == 'x':
         print('win x')
+        stop_btns()
+    #x! - ветикаль.
+    elif btn1_l1.text() == btn1_l2.text() == btn1_l3.text() == 'x':
+        print('win x')
+        stop_btns()
+    elif btn2_l1.text() == btn2_l2.text() == btn2_l3.text() == 'x':
+        print('win x')
+        stop_btns()
+    elif btn3_l1.text() == btn3_l2.text() == btn3_l3.text() == 'x':
+        print('win x')
+        stop_btns()
+    #x! - наискасок
+    elif btn1_l1.text() == btn2_l2.text() == btn3_l3.text() == 'x':
+        print('win x')
+        stop_btns()
+    elif btn3_l1.text() == btn2_l2.text() == btn1_l3.text() == 'x':
+        print('win x')
+        stop_btns()
+    #0! - горизонталь
+    elif btn1_l1.text() == btn2_l1.text() == btn3_l1.text() == '0':
+        print('win 0')
+        stop_btns()
+    elif btn1_l2.text() == btn2_l2.text() == btn3_l2.text() == '0':
+        print('win 0')
+        stop_btns()
+    elif btn1_l3.text() == btn2_l3.text() == btn3_l3.text() == '0':
+        print('win 0')
+        stop_btns()
+    #0! - вертикаль
+    elif btn1_l1.text() == btn1_l2.text() == btn1_l3.text() == '0':
+        print('win 0')
+        stop_btns()
+    elif btn2_l1.text() == btn2_l2.text() == btn2_l3.text() == '0':
+        print('win 0')
+        stop_btns()
+    elif btn3_l1.text() == btn3_l2.text() == btn3_l3.text() == '0':
+        print('win 0')
+        stop_btns()
+    #0! - наискасок
+    elif btn1_l1.text() == btn2_l2.text() == btn3_l3.text() == '0':
+        print('win 0')
+        stop_btns()
+    elif btn3_l1.text() == btn2_l2.text() == btn1_l3.text() == '0':
+        print('win 0')
+        stop_btns()
+    elif btn1_l1 != '' and btn2_l1 != '' and btn3_l1 != '' and btn1_l2 != '' and btn2_l2 != '' and btn3_l2 != '' and btn2_l3 != '' and btn3_l3 != '':
+        print('ничья!')
+        stop_btns()
+        go = 'нечья'
     else:
         print('продолжить!')
 
@@ -93,7 +172,7 @@ def click(btn):
         print(str(btn) + 'текст!')
     else:
             print('ОШИБКА')
-    #win()
+    check_win()
 
 #подписки
 btn1_l1.clicked.connect(lambda:click(btn1_l1))
